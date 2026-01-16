@@ -1,0 +1,16 @@
+{
+    "name": "matsuri/public_html",
+    "autoload": {
+        "psr-4": {
+            "Matsuri\\PublicHtml\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Admin"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.6"
+    }
+}

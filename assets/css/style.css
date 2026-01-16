@@ -1,0 +1,734 @@
+@import url("https://fonts.googleapis.com/css?family=Inter");
+
+@import url("https://fonts.googleapis.com/css?family=Playfair+Display");
+
+
+
+:root {
+
+  --accent: #c85a3a;
+
+  --muted: #d9a357;
+
+  --matsuri-font-color: #443D2D;
+
+  --wood-url: url('../images/wood-bg.png');
+
+  --hero-bg: url('../images/banner-bg.png');
+
+  --divider: url('../images/divider2.png');
+
+  --glow-lantern: 0 0 40px hsl(8 75% 65% / 0.6);
+
+
+}
+
+
+
+/* Full-page scroll snap */
+
+html,
+
+body {
+
+  height: 100%;
+
+  overflow: hidden;
+
+  /* hide default scrollbar */
+
+  margin: 0;
+
+  padding: 0;
+
+}
+
+
+
+
+
+.scroll-container {
+
+  height: 100vh;
+
+  overflow-y: auto;
+
+  scroll-snap-type: y mandatory;
+
+  scroll-behavior: smooth;
+
+  overscroll-behavior: none;
+
+  -webkit-overflow-scrolling: touch;
+
+  /* for iOS */
+
+}
+
+
+
+.snap-section {
+
+  height: 100vh;
+
+  max-height: 950px;
+
+  scroll-snap-align: start;
+
+  position: relative;
+
+}
+
+
+
+/* NAV */
+
+.navbar {
+
+  background: rgb(0, 0, 0, 0.7);
+
+  backdrop-filter: blur(4px);
+
+  border-radius: 50px;
+
+}
+
+
+
+.navigation-menus {
+
+  color: #b65454;
+
+  font-family: 'Inter', sans-serif;
+
+  font-size: 24px;
+
+}
+
+
+
+.logo-container {
+
+  height: 150px;
+
+  /* Adjust as needed */
+
+  width: 150px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+
+
+.logo {
+
+  width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
+
+}
+
+
+
+
+
+.logo {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+
+}
+
+
+
+/* HERO */
+.btn-glow {
+
+  box-shadow: var(--glow-lantern);
+}
+
+.hero {
+
+  min-height: 420px;
+
+  max-height: 950px;
+
+  height: 100vh;
+
+  background-image: var(--hero-bg);
+
+  background-size: cover;
+
+  background-position: center;
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+}
+
+
+
+.hero::after {
+
+  content: "";
+
+  position: absolute;
+
+  bottom: -5%;
+
+  left: 0;
+
+  width: 100%;
+
+  min-height: 200px;
+
+
+
+  /* Lantern divider image */
+
+  background: var(--divider) center bottom;
+
+  background-size: 100%;
+
+  /* or try 'auto 200px' if gusto mo mas sakto */
+
+  background-repeat: no-repeat;
+
+  /* continuous horizontal repeat */
+
+
+
+  /* Optional smooth join between hero & divider */
+
+  z-index: 5;
+
+}
+
+
+
+@media (max-width: 768px) {
+
+  .hero::after {
+
+    bottom: -2%;
+
+    height: 100vh;
+
+  }
+
+}
+
+
+
+
+
+.hero-overlay {
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.55), rgba(10, 10, 10, 0.65));
+
+}
+
+
+
+.hero-content {
+
+  position: relative;
+
+  z-index: 2;
+
+  padding: 60px 0;
+
+}
+
+
+
+.hero-title {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 96px;
+
+  margin: 0;
+
+  letter-spacing: 2;
+
+  font-weight: 900;
+
+}
+
+
+
+.matsuri {
+
+  font-weight: 700;
+
+  color: #fff;
+
+  margin-left: 6px;
+
+}
+
+
+
+.hero-tag {
+
+  color: var(--muted);
+
+  font-weight: 600;
+
+  margin-top: 8px;
+
+}
+
+
+
+.hero-sub {
+
+  max-width: 760px;
+
+  margin: 12px auto 0;
+
+  color: #eee;
+
+}
+
+
+
+@media (max-width:992px) {
+
+  .hero-title {
+
+    font-size: 56px;
+
+  }
+
+
+
+  .hero {
+
+    min-height: 320px;
+
+    padding-top: 36px;
+
+    padding-bottom: 36px;
+
+  }
+
+
+
+  .navbar {
+
+    border-radius: 0;
+
+  }
+
+}
+
+
+
+/* CONVEYOR */
+
+.wood-bg {
+
+  background: var(--wood-url) center/cover fixed;
+
+  min-height: 380px;
+
+  height: 100vh;
+
+
+
+  max-height: 950px;
+
+}
+
+
+
+.conveyor-wrap {
+
+  width: 100%;
+
+  max-width: 680px;
+
+  aspect-ratio: 1/1;
+
+  touch-action: none;
+
+  /* transform: translateY(-55%); */
+
+  background: url("../images/conveyor.png") no-repeat center/contain;
+
+  user-select: none;
+
+  z-index: 5;
+
+  overflow: visible;
+
+}
+
+
+
+/* rotating ring */
+
+.belt {
+
+  position: absolute;
+
+  inset: 0;
+
+  transform-origin: center center;
+
+}
+
+
+
+/* circular items */
+
+.belt-item {
+
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  transform-origin: center center;
+
+  width: 160px;
+
+  height: 160px;
+
+  margin: -80px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transition: transform 0.1s linear;
+
+}
+
+
+
+.belt-item img {
+
+  width: 100%;
+
+  height: auto;
+
+  user-select: none;
+
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+
+}
+
+
+
+/* highlight active item */
+
+.belt-item.active img {
+
+  transform: scale(1.15);
+
+  filter: drop-shadow(0 0 15px rgba(255, 220, 100, 0.9));
+
+}
+
+
+
+/* bottom marker */
+
+.six-marker {
+
+  position: absolute;
+
+  left: 50%;
+
+  bottom: 2%;
+
+  transform: translateX(-50%);
+
+  width: 8px;
+
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #ffd94a;
+
+  box-shadow: 0 0 8px rgba(255, 217, 74, 0.8);
+
+  pointer-events: none;
+
+}
+
+
+
+/* info card */
+
+.rotate-35 {
+
+  transform: rotate(35deg);
+
+}
+
+
+
+.rotate-40 {
+
+  transform: rotate(40deg);
+
+}
+
+
+
+.rotate-45 {
+
+  transform: rotate(45deg);
+
+}
+
+
+
+.rotate-50 {
+
+  transform: rotate(50deg);
+
+}
+
+
+
+.rotate-90 {
+
+  transform: rotate(90deg);
+
+}
+
+
+
+.rotate-negative-35 {
+
+  transform: rotate(-35deg);
+
+}
+
+
+
+.rotate-negative-40 {
+
+  transform: rotate(-40deg);
+
+}
+
+
+
+.rotate-negative-45 {
+
+  transform: rotate(-45deg);
+
+}
+
+
+
+.rotate-negative-50 {
+
+  transform: rotate(-50deg);
+
+}
+
+
+
+.info-section {
+
+  min-height: 220px;
+
+}
+
+
+
+.info-card img {
+
+  width: 120px;
+
+  height: auto;
+
+  object-fit: contain;
+
+}
+
+
+
+.info-card {
+
+  background: rgba(255, 255, 255, 0.92);
+
+  border-radius: 12px;
+
+}
+
+
+
+.info-card h3 {
+
+  font-family: 'Merriweather', serif;
+
+  margin-bottom: 0.2rem;
+
+}
+
+
+
+.info-card .price {
+
+  color: var(--accent, #e63946);
+
+  font-weight: 700;
+
+  margin: 6px 0 10px;
+
+}
+
+
+
+
+
+/* information card for LARGE */
+
+.info-card-lg {
+  max-height: 302px;
+  background-color: rgb(255, 255, 255, 0.7);
+
+  border-radius: 10px;
+
+  position: relative;
+
+  margin-top: -20%;
+
+}
+
+
+
+.info-card-lg img {
+
+  width: 250px;
+
+  height: auto;
+
+  object-fit: contain;
+
+}
+
+
+
+.info-card-lg .description {
+
+  color: var(--matsuri-font-color);
+
+  font-weight: 400;
+
+  font-size: 20px;
+
+}
+
+
+
+.info-card-lg .item-name {
+
+  font-family: 'Merriweather', serif;
+
+  margin-bottom: 0.2rem;
+
+  color: var(--matsuri-font-color);
+
+}
+
+
+
+.info-card-lg .price {
+
+  color: var(--accent);
+
+  font-weight: 700;
+
+  margin: 6px 0 10px;
+
+  font-size: 24px;
+
+}
+
+
+
+/* responsive adjustments */
+
+@media (max-width: 992px) {
+
+  .conveyor-wrap {
+
+    max-width: 480px;
+
+    /* transform: translateY(-45%); */
+
+    overflow: hidden;
+
+  }
+
+
+
+  .belt-item {
+
+    width: 110px;
+
+    height: 110px;
+
+    margin: -55px;
+
+  }
+
+}
+
+
+
+@media (max-width: 576px) {
+
+  .conveyor-wrap {
+
+    max-width: 340px;
+
+    /* transform: translateY(-35%); */
+
+    overflow: hidden;
+
+  }
+
+
+
+  .belt-item {
+
+    width: 90px;
+
+    height: 90px;
+
+    margin: -45px;
+
+  }
+
+}
